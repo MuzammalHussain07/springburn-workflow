@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Springburn — Project Workflow (Demo)</title>
+
+  <!-- Simple, modern system font -->
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent-from:#6366f1;
+      --accent-to:#8b5cf6;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#eef2ff 0%, var(--bg) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#111827;
+      padding:28px;
+    }
+    .wrap{max-width:1000px;margin:0 auto;}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .title{font-size:20px;font-weight:700}
+    .sub{font-size:13px;color:var(--muted)}
+    .card{background:var(--card);border-radius:14px;box-shadow:0 6px 30px rgba(15,23,42,0.08);overflow:hidden}
+    .content{display:flex;gap:24px;padding:28px;flex-wrap:wrap;align-items:center;min-height:360px}
+    .left{
+      flex:1 1 260px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .badge{
+      width:210px;height:210px;border-radius:18px;padding:22px;color:white;display:grid;place-items:center;
+      box-shadow:0 18px 40px rgba(99,102,241,0.18), inset 0 -6px 40px rgba(0,0,0,0.06);
+      text-align:center;
+      transition:transform .45s cubic-bezier(.22,.9,.32,1);
+    }
+    .badge h1{font-size:18px;margin:0;line-height:1.05;font-weight:800}
+    .badge p{font-size:12px;margin-top:10px;opacity:0.95}
+    .right{flex:1 1 380px}
+    .what{font-size:16px;font-weight:700;margin-bottom:12px}
+    .bullets{display:flex;flex-direction:column;gap:12px}
+    .bullet{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:44px;height:44px;border-radius:10px;background:#f3f4f6;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px rgba(2,6,23,0.04)}
+    .bullet .txt{font-weight:600}
+    .muted{color:var(--muted);font-size:12px;margin-top:4px}
+    .controls{margin-top:18px;display:flex;gap:8px;align-items:center}
+    button.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    button.ghost{background:white;border:1px solid #e6e7ee;color:#374151}
+    button.primary{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));color:white}
+    .dots{display:flex;gap:8px;margin-left:auto}
+    .dotbt{width:10px;height:10px;border-radius:999px;background:#e6e7ee;border:0;cursor:pointer}
+    .dotbt.active{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));box-shadow:0 6px 18px rgba(99,102,241,0.18)}
+    .progress{height:8px;background:#eef2ff;border-radius:999px;overflow:hidden;margin-left:12px;width:260px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-from),var(--accent-to));width:0;transition:width .6s}
+    /* slide animation helper */
+    .slide-wrap{transition:transform .45s ease, opacity .45s ease}
+    .slide-hide{opacity:0;transform:translateX(24px) scale(.995)}
+    /* footer card */
+    .footer{margin-top:16px;padding:16px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(12,17,43,0.04)}
+    .small{font-size:13px;color:var(--muted)}
+    /* responsive */
+    @media (max-width:820px){
+      .content{padding:18px;min-height:420px}
+      .left{order:2}
+      .right{order:1}
+      .badge{width:180px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">Springburn — Project Workflow</div>
+        <div class="sub">Animated demo — Lighting & Fire-Alarm Upgrade</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:12px;color:var(--muted)">Progress</div>
+        <div class="progress" aria-hidden><i id="progressBar"></i></div>
+        <div style="font-size:13px;color:#374151;margin-left:10px" id="progressText">1/5</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="content">
+        <div class="left">
+          <div class="badge" id="badge" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+            <div>
+              <h1 id="badgeTitle">⚡ Springburn Creative Workspace</h1>
+              <p id="badgeSubtitle">40,000 sq ft — Lighting & Fire-Alarm Upgrade</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="what">What we deliver</div>
+
+          <div class="slide-wrap" id="slideWrap">
+            <div class="bullets" id="bullets">
+              <!-- bullets injected here -->
+            </div>
+            <div class="muted" id="slideNote">Primary action</div>
+
+            <div class="controls">
+              <button class="btn ghost" id="prevBtn">← Prev</button>
+              <button class="btn primary" id="nextBtn">Next →</button>
+
+              <div class="dots" id="dots"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>
+          <div class="small"><strong>Ready to proceed?</strong> Share this demo link with stakeholders for a quick project overview.</div>
+        </div>
+
+        <div style="display:flex;gap:10px">
+          <button class="btn ghost" id="pdfBtn">Download / Print</button>
+          <a class="btn primary" id="contactBtn" href="mailto:your-email@example.com?subject=Springburn%20Project%20Enquiry">Contact Project Lead</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide data & logic -->
+  <script>
+    // Slide data (easy to edit)
+    const slides = [
+      {
+        title: "⚡ Springburn Creative Workspace",
+        subtitle: "40,000 sq ft — Commercial Lighting & Fire-Alarm Upgrade",
+        bullets: [
+          "Mount & wire 300–400 LED UFO high-bay fixtures",
+          "Supply cable, trunking and containment",
+          "Install conventional fire-alarm system (BS 5839-1)"
+        ],
+        color: "linear-gradient(135deg,#6366f1,#8b5cf6)"
+      },
+      {
+        title: "🧠 Step 1 — Planning",
+        subtitle: "Design, routes & safety",
+        bullets: [
+          "Review site drawings & ceiling heights",
+          "Map cable routes and trunking paths",
+          "3-phase load distribution & balancing"
+        ],
+        color: "linear-gradient(135deg,#10b981,#06b6d4)"
+      },
+      {
+        title: "🔧 Step 2 — Installation",
+        subtitle: "Skilled labour & neat routing",
+        bullets: [
+          "Mount fixtures securely and wire per phase",
+          "Run cables in trunking and trays",
+          "Wire fire-alarm loops, detectors & sounders"
+        ],
+        color: "linear-gradient(135deg,#f59e0b,#fb923c)"
+      },
+      {
+        title: "🔍 Step 3 — Testing & Commissioning",
+        subtitle: "Checks, balancing & safety tests",
+        bullets: [
+          "Insulation, continuity & polarity checks",
+          "Functional fire-alarm testing & loop checks",
+          "Record commissioning sheets & test results"
+        ],
+        color: "linear-gradient(135deg,#38bdf8,#3b82f6)"
+      },
+      {
+        title: "📄 Step 4 — Certification & Handover",
+        subtitle: "Completed, labelled & certified",
+        bullets: [
+          "Issue Electrical Installation Certificate (EIC)",
+          "Issue Fire-Alarm Commissioning Certificate",
+          "Final walkthrough and client sign-off"
+        ],
+        color: "linear-gradient(135deg,#c7c7c7,#6b7280)"
+      }
+    ];
+
+    // UI refs
+    const badge = document.getElementById('badge');
+    const badgeTitle = document.getElementById('badgeTitle');
+    const badgeSubtitle = document.getElementById('badgeSubtitle');
+    const bulletsEl = document.getElementById('bullets');
+    const slideNote = document.getElementById('slideNote');
+    const slideWrap = document.getElementById('slideWrap');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const dotsEl = document.getElementById('dots');
+
+    let index = 0;
+    let autoId = null;
+    const delay = 6000; // ms per slide
+
+    function renderBullets(slideIndex){
+      bulletsEl.innerHTML = '';
+      const b = slides[slideIndex].bullets;
+      b.forEach((txt,i) => {
+        const item = document.createElement('div');
+        item.className = 'bullet';
+        const icon = document.createElement('div');
+        icon.className = 'dot';
+        icon.textContent = ['⚡','🧠','🔧','🔍','📄'][i] || '•';
+        const t = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'txt';
+        title.textContent = txt;
+        const note = document.createElement('div');
+        note.className = 'muted';
+        // small contextual helper
+        note.textContent = i === 0 ? 'Primary action' : i === 1 ? 'Planning detail' : i === 2 ? 'Execution detail' : '';
+        t.appendChild(title);
+        t.appendChild(note);
+        item.appendChild(icon);
+        item.appendChild(t);
+        bulletsEl.appendChild(item);
+      });
+    }
+
+    function updateProgress(){
+      const pct = Math.round(((index+1)/slides.length) * 100);
+      progressBar.style.width = pct + '%';
+      progressText.textContent = (index+1) + '/' + slides.length;
+    }
+
+    function updateDots(){
+      dotsEl.innerHTML = '';
+      slides.forEach((_,i)=>{
+        const d = document.createElement('button');
+        d.className = 'dotbt' + (i===index ? ' active' : '');
+        d.onclick = ()=>{ goTo(i) };
+        dotsEl.appendChild(d);
+      });
+    }
+
+    function setSlide(i, instant){
+      // simple hide animation
+      slideWrap.classList.add('slide-hide');
+      badge.style.transform = 'scale(.98) translateY(6px)';
+      clearTimeout(window._swapTm);
+      window._swapTm = setTimeout(()=> {
+        // update content
+        const s = slides[i];
+        badge.style.background = s.color;
+        badgeTitle.textContent = s.title;
+        badgeSubtitle.textContent = s.subtitle;
+        renderBullets(i);
+        slideNote.textContent = 'Primary action';
+        updateProgress();
+        updateDots();
+        // show
+        slideWrap.classList.remove('slide-hide');
+        badge.style.transform = 'scale(1) translateY(0)';
+      }, instant ? 10 : 220);
+    }
+
+    function next(){
+      index = (index + 1) % slides.length;
+      setSlide(index);
+      resetAuto();
+    }
+    function prev(){
+      index = (index - 1 + slides.length) % slides.length;
+      setSlide(index);
+      resetAuto();
+    }
+    function goTo(i){ index = i % slides.length; setSlide(index); resetAuto(); }
+
+    function resetAuto(){
+      if(autoId) clearInterval(autoId);
+      autoId = setInterval(next, delay);
+    }
+
+    // init
+    setSlide(0, true);
+    resetAuto();
+
+    // attach buttons
+    document.getElementById('nextBtn').addEventListener('click', next);
+    document.getElementById('prevBtn').addEventListener('click', prev);
+    document.getElementById('pdfBtn').addEventListener('click', () => window.print());
+    // contactBtn already has mailto
+
+    // keyboard navigation
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') next();
+      if(e.key === 'ArrowLeft') prev();
+    });
+  </script>
+</body>
+</html>
